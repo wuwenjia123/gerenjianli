@@ -2028,6 +2028,27 @@
     }
     .entry-card--tech-poster:hover .entry-card-bg { filter: saturate(1.1) contrast(1.06) brightness(0.56); }
 
+    /* 06 · 竞赛荣誉（墨绿荣誉底 + 极淡证书影印：证书细字缩略后只当肌理，卡面整体保持深墨绿） */
+    .entry-card--tech-award .entry-card-overlay {
+      background:
+        radial-gradient(120% 90% at 78% 18%, rgba(94,155,116,0.28) 0%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.88) 100%),
+        linear-gradient(180deg, rgba(7,9,15,0.24) 0%, rgba(7,9,15,0.14) 36%, rgba(7,9,15,0.70) 100%);
+    }
+    .entry-card--tech-award .entry-card-bg {
+      background-image: linear-gradient(150deg, #22453A 0%, #2F6B4F 46%, #14302A 100%);
+    }
+    .entry-card--tech-award .entry-card-bg::after {
+      content: '';
+      position: absolute;
+      inset: -10%;
+      background: url('competition/rst-provincial-2026.webp') center/52% auto no-repeat;
+      opacity: 0.13;
+      filter: blur(4px) saturate(0.35) contrast(0.9) brightness(0.85);
+      transform: rotate(-5deg);
+      pointer-events: none;
+    }
+    .entry-card--tech-award:hover .entry-card-bg::after { opacity: 0.2; }
+
     /* 左右箭头（桌面端辅助） */
     .entry-nav {
       position: absolute;
@@ -2787,8 +2808,13 @@
       flex-direction: column;
     }
     .modal img {
+      /* 竖版证书（如 RST 省赛 3:4.2）在窄屏下必须按原始比例收缩，否则会被拉伸/裁切 */
+      display: block;
+      width: auto;
+      height: auto;
       max-width: 90%;
       max-height: 80vh;
+      object-fit: contain;
       border-radius: var(--r-xl);
       box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(41,230,255,0.25);
     }
@@ -2977,6 +3003,14 @@
         box-shadow: none;
         break-inside: avoid;
       }
+      /* 竞赛板块：打印时单列，证书与文字不再并排挤成半页 */
+      .award-card {
+        display: block;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .award-cert { max-width: 260px; margin: 0 auto 0.8rem; }
+      .award-cert figcaption { display: none; }
       .contact-card {
         -webkit-print-color-adjust: exact;
       }
@@ -4195,6 +4229,140 @@
       .poster-play { width: 34px; height: 34px; }
     }
 
+    /* ==================================================================
+       竞赛与荣誉 · RST 先进机器人及仿真技术大赛（浙江赛区二等奖）
+       证书本体是官方蓝红底版，原样呈现不做改色；外壳（卡片/文字/标签）
+       仍走墨绿体系，与全站统一。
+       ================================================================== */
+    .award-card {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: clamp(1.25rem, 3vw, 2.4rem);
+      align-items: start;
+      margin-top: 0.4rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-2xl);
+      padding: clamp(0.9rem, 1.6vw, 1.15rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 证书原图：竖版 1:1.41，纸白边 + 极淡投影托住"纸感" */
+    .award-cert {
+      position: relative;
+      margin: 0;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #F4F6F8;
+      border: 1px solid var(--border-mid);
+    }
+    .award-cert img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform var(--dur-slow) var(--ease-out-expo);
+    }
+    .award-cert:hover img { transform: scale(1.018); }
+    .award-cert figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 1.6rem 0.8rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(12,16,14,0) 0%, rgba(12,16,14,0.62) 100%);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out-expo);
+      pointer-events: none;
+    }
+    .award-cert:hover figcaption { opacity: 1; transform: translateY(0); }
+
+    .award-body { padding: 0.35rem 0.4rem 0.5rem 0; min-width: 0; }
+
+    /* 奖项绶带：墨绿渐变 + 竹青描边 */
+    .award-ribbon {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 4px 12px 5px;
+      border-radius: var(--r-full);
+      background: var(--grad-accent);
+      color: #fff;
+      box-shadow: 0 8px 20px -12px rgba(47,107,79,0.55);
+      margin-bottom: 0.85rem;
+    }
+    .award-ribbon-prize { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; }
+    .award-ribbon-sep   { font-size: 0.72rem; opacity: 0.55; }
+    .award-ribbon-region{ font-size: 0.72rem; letter-spacing: 0.1em; opacity: 0.92; }
+
+    .award-title {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.12rem, 2vw, 1.38rem);
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .award-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+      margin-bottom: 1.15rem;
+    }
+    .award-sub sup { font-size: 0.72em; }
+
+    /* 元信息：2 列小表，竖线分隔轻一些，避免"表格感"过重 */
+    .award-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.72rem 1.2rem;
+      margin: 0 0 1rem;
+      padding: 0.95rem 0 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    .award-meta-item { min-width: 0; }
+    .award-meta dt {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.22rem;
+    }
+    .award-meta dd {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .award-certno {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border-mid);
+    }
+
+    @media (max-width: 860px) {
+      .award-card { grid-template-columns: 1fr; }
+      .award-body { padding: 0 0.2rem 0.3rem; }
+      .award-cert { max-width: 340px; margin: 0 auto; }
+    }
+    @media (max-width: 420px) {
+      .award-meta { grid-template-columns: 1fr; gap: 0.6rem; }
+      .award-cert figcaption { opacity: 1; transform: none; }
+    }
+
     /* ============ 应用开发板块已移除 ============ */
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
@@ -4396,16 +4564,35 @@
           播放动态海报 <span class="entry-card-arrow" aria-hidden="true">→</span>
         </div>
       </a>
+
+      <!-- 06 · 竞赛荣誉（墨绿荣誉底 + 极淡证书影印；证书细字缩略后会成噪声，故不做满幅底图） -->
+      <a class="entry-card entry-card--tech-award" href="#awardSection" data-target="#awardSection">
+        <div class="entry-card-bg"></div>
+        <div class="entry-card-grid"></div>
+        <div class="entry-card-mask"></div>
+        <div class="entry-card-overlay"></div>
+        <div class="entry-card-top">
+          <span class="entry-card-idx-square"></span>
+          <span class="entry-card-idx">06</span>
+          <span class="entry-card-cat">/ 竞赛荣誉</span>
+        </div>
+        <div class="entry-card-title">
+          <span>竞赛<br/>与荣誉</span>
+        </div>
+        <div class="entry-card-cta">
+          查看获奖证书 <span class="entry-card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
     </div>
 
     <!-- 左右箭头（桌面端辅助切屏） -->
     <button class="entry-nav entry-nav-prev" id="entryNavPrev" aria-label="上一屏">‹</button>
     <button class="entry-nav entry-nav-next" id="entryNavNext" aria-label="下一屏">›</button>
-    <!-- 底部进度指示 · 绿色藤蔓（进度生长）+ 四朵等距小雏菊 -->
+    <!-- 底部进度指示 · 绿色藤蔓（进度生长）+ 六朵等距小雏菊 -->
     <div class="entry-scroll-indicator" id="entryScrollIndicator" aria-hidden="true">
-      <svg class="entry-vine" viewBox="0 0 250 48" preserveAspectRatio="xMidYMid meet">
-        <path id="vinePathBg" class="vine-stem vine-stem-bg" d="M25 30 C 42 14, 58 46, 75 30 C 92 46, 108 14, 125 30 C 142 14, 158 46, 175 30 C 192 46, 208 14, 225 30"/>
-        <path id="vinePathFg" class="vine-stem vine-stem-fg" d="M25 30 C 42 14, 58 46, 75 30 C 92 46, 108 14, 125 30 C 142 14, 158 46, 175 30 C 192 46, 208 14, 225 30"/>
+      <svg class="entry-vine" viewBox="0 0 300 48" preserveAspectRatio="xMidYMid meet">
+        <path id="vinePathBg" class="vine-stem vine-stem-bg" d="M25 30 C 42 14, 58 46, 75 30 C 92 46, 108 14, 125 30 C 142 14, 158 46, 175 30 C 192 46, 208 14, 225 30 C 242 46, 258 14, 275 30"/>
+        <path id="vinePathFg" class="vine-stem vine-stem-fg" d="M25 30 C 42 14, 58 46, 75 30 C 92 46, 108 14, 125 30 C 142 14, 158 46, 175 30 C 192 46, 208 14, 225 30 C 242 46, 258 14, 275 30"/>
         <g class="entry-scroll-dot is-active" data-idx="0" transform="translate(25,30)">
           <circle class="vine-hit" r="15"/>
           <g class="daisy">
@@ -4471,6 +4658,22 @@
           </g>
         </g>
         <g class="entry-scroll-dot" data-idx="4" transform="translate(225,30)">
+          <circle class="vine-hit" r="15"/>
+          <g class="daisy">
+            <g class="daisy-petals">
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(45)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(90)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(135)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(180)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(225)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(270)"/>
+              <ellipse class="daisy-petal" cx="0" cy="-6" rx="2.1" ry="4.2" transform="rotate(315)"/>
+            </g>
+            <circle class="daisy-core" cx="0" cy="0" r="3.1"/>
+          </g>
+        </g>
+        <g class="entry-scroll-dot" data-idx="5" transform="translate(275,30)">
           <circle class="vine-hit" r="15"/>
           <g class="daisy">
             <g class="daisy-petals">
@@ -4803,6 +5006,68 @@
     <div class="section-title">EXPERIENCE</div>
     <div class="tabs-container" id="expTabs" role="tablist"></div>
     <div id="expContent"></div>
+  </section>
+
+  <!-- 竞赛与荣誉 · RST 第十九届先进机器人及仿真技术大赛（浙江赛区二等奖） -->
+  <section class="section reveal reveal-delay-9" id="awardSection">
+    <div class="ai-practice-header">
+      <div class="ppt-header-tag">
+        <span class="ppt-header-square"></span>
+        <span class="ppt-header-tag-text">COMPETITION // 竞赛与荣誉</span>
+      </div>
+      <div class="ai-practice-title">
+        在赛场上被验证<span class="ai-practice-title-dot">。</span>
+      </div>
+    </div>
+
+    <article class="award-card">
+      <figure class="award-cert">
+        <img id="awardCertImg" src="competition/rst-provincial-2026.webp"
+             alt="第十九届先进机器人及仿真技术大赛 浙江赛区二等奖 获奖证书"
+             loading="lazy" decoding="async">
+        <figcaption>点击查看证书原图</figcaption>
+      </figure>
+
+      <div class="award-body">
+        <div class="award-ribbon">
+          <span class="award-ribbon-prize">二等奖</span>
+          <span class="award-ribbon-sep">/</span>
+          <span class="award-ribbon-region">浙江赛区</span>
+        </div>
+
+        <h3 class="award-title">第十九届先进机器人及仿真技术大赛</h3>
+        <div class="award-sub">The 19<sup>th</sup> Advanced Robot and Simulation Technology Competition · RST</div>
+
+        <dl class="award-meta">
+          <div class="award-meta-item">
+            <dt>赛项</dt>
+            <dd>个人赛 · 水中机器鱼仿真组 · 障碍竞速</dd>
+          </div>
+          <div class="award-meta-item">
+            <dt>角色</dt>
+            <dd>队长（个人赛）</dd>
+          </div>
+          <div class="award-meta-item">
+            <dt>参赛单位</dt>
+            <dd>杭州师范大学</dd>
+          </div>
+          <div class="award-meta-item">
+            <dt>指导教师</dt>
+            <dd>王李冬 · 楼利高</dd>
+          </div>
+          <div class="award-meta-item">
+            <dt>主办单位</dt>
+            <dd>中国仿真学会</dd>
+          </div>
+          <div class="award-meta-item">
+            <dt>获奖时间</dt>
+            <dd>2026.11.10</dd>
+          </div>
+        </dl>
+
+        <div class="award-certno">证书编号 · 20261901F050502264</div>
+      </div>
+    </article>
   </section>
 
   <!-- 证书与认证 · 简单两行三列网格（与上方栏目风格一致） -->
@@ -7034,6 +7299,26 @@ const card = document.createElement('div');
         if (e.key === 'Enter') nlMsg.focus();
       });
     }
+  })();
+
+  // ============ 竞赛证书：点击原图 → 复用全局 #imageModal 看大图 ============
+  (function initAwardCert() {
+    const cert = document.querySelector('.award-cert');
+    const img  = document.getElementById('awardCertImg');
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    if (!cert || !img) return;
+    cert.addEventListener('click', function () {
+      if (!modal || !modalImg) { window.open(img.src, '_blank', 'noopener'); return; }
+      modalImg.src = img.currentSrc || img.src;
+      modal.style.display = 'flex';
+    });
+    cert.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cert.click(); }
+    });
+    cert.setAttribute('tabindex', '0');
+    cert.setAttribute('role', 'button');
+    cert.setAttribute('aria-label', '查看 RST 省赛获奖证书原图');
   })();
 </script>
 </body>
